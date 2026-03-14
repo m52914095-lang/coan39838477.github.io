@@ -1,0 +1,58 @@
+name: Conan Downloader
+
+on:
+  schedule:
+    # Runs at 7:30 AM UTC every Saturday
+    - cron: '30 7 * * 6'
+  workflow_dispatch:
+    # Allows you to manually trigger the workflow from the Actions tab with inputs
+    inputs:
+      episode_override:
+        description: 'Episode Number to Download (Optional)'
+        required: false
+        default: ''
+      nyaa_uploader_url:
+        description: 'Alternative Nyaa Uploader URL (e.g., https://nyaa.si/user/SubsPlease)'
+        required: false
+        default: ''
+      custom_search_query:
+        description: 'Custom Search Query (e.g., [Erai-raws] Detective Conan - 1193)'
+        required: false
+        default: ''
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+
+    steps:
+    - name: Checkout repository
+      uses: actions/checkout@v3
+
+    - name: Set up Python
+      uses: actions/setup-python@v4
+      with:
+        python-version: '3.11'
+
+    - name: Install dependencies
+      run: |
+        sudo apt-get update
+        sudo apt-get install -y aria2 ffmpeg
+        pip install requests beautifulsoup4
+
+    - name: Run Downloader
+      env:
+        DOODSTREAM_API_KEY: ${{ secrets.DOODSTREAM_API_KEY }}
+        EPISODE_OVERRIDE: ${{ github.event.inputs.episode_override }}
+        NYAA_UPLOADER_URL: ${{ github.event.inputs.nyaa_uploader_url }}
+        CUSTOM_SEARCH_QUERY: ${{ github.event.inputs.custom_search_query }}
+      run: python conan_automation_github.py
+
+    - name: Commit and Push HTML Changes
+      run: |
+        git config --global user.name "GitHub Action"
+        git config --global user.email "action@github.com"
+        git add index.html
+        git commit -m "Auto-update website with new episode links" || echo "No changes to commit"
+        git push

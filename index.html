@@ -1,0 +1,302 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Detective Conan Episodes</title>
+    <style>
+        body { font-family: Arial, sans-serif; background-color: #1a1a1a; color: #fff; }
+        .container { max-width: 1200px; margin: 0 auto; padding: 20px; }
+        .episode-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(200px, 1fr)); gap: 20px; }
+        .episode-card { background: #333; padding: 10px; border-radius: 8px; text-align: center; }
+        .episode-card img { width: 100%; border-radius: 4px; }
+        .btn { display: inline-block; margin-top: 10px; padding: 8px 16px; background: #e50914; color: #fff; text-decoration: none; border-radius: 4px; cursor: pointer; }
+        #player-modal { display: none; position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: rgba(0,0,0,0.9); justify-content: center; align-items: center; z-index: 1000; }
+        #player-container { width: 80%; max-width: 800px; position: relative; }
+        #close-player { position: absolute; top: -40px; right: 0; color: #fff; font-size: 30px; cursor: pointer; }
+        iframe { width: 100%; height: 450px; border: none; }
+        #passModal { display: none; position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: rgba(0,0,0,0.9); justify-content: center; align-items: center; z-index: 2000; }
+        .modal-content { background: #333; padding: 30px; border-radius: 8px; text-align: center; }
+        input[type="password"] { padding: 10px; width: 200px; margin-bottom: 10px; }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>Detective Conan Episodes</h1>
+        <div id="episode-list" class="episode-grid"></div>
+    </div>
+
+    <div id="player-modal">
+        <div id="player-container">
+            <span id="close-player">&times;</span>
+            <div id="video-player"></div>
+        </div>
+    </div>
+
+    <div id="passModal">
+        <div class="modal-content">
+            <h2>Enter Password</h2>
+            <input type="password" id="site-pass" placeholder="Password">
+            <br>
+            <button class="btn" onclick="checkPassword()">Login</button>
+        </div>
+    </div>
+
+    <script>
+        const XOR_KEY_URL = "DetectiveConan2024";
+        const PASS_KEY = "ConanEncryptKey2024";
+        const ENCRYPTED_PASS_HASH = "cl8PVwtzDQBKSkFFKlYcAFJRV3NWDAdYJl9aSxgUESgBTFZUBw13X1YCXXFdBktLRhZ6V0BRBAsFdwldAgx1Xw==";
+
+        const ENCRYPTED_REMASTERED_HARD = {
+    1: "LBEAFRBORlkBLAAKEhpAVVNZagYbCEwRRgQLdQUADBcLUgRBcg==",
+    4: "LBEAFRBORlkBLAAKEhpAVVNZagYbCEwRRhUEexkCV11WAAtaJw==",
+    028: "LBEAFRBORlkBLAAKEhpAVVNZagYbCEwRRhkfcAYDBQEBQEtCLw==",
+    029: "LBEAFRBORlkBLAAKEhpAVVNZagYbCEwRRkEJKA4LGB1QRFRSdg==",
+    098: "LBEAFRBORlkBLAAKEhpAVVNZagYbCEwRRg4Uc19WDVtZSFVVfA=="
+        };
+
+        const EP_DB = {};
+        // EP_DB START
+EP_DB[001] = { original: { soft: "", dub: "https://doodstream.com/e/y7k2rw9k2jql" } };
+EP_DB[1] = { original: { soft: "", dub: "https://doodstream.com/e/5adljjnnxwyq" } };
+EP_DB[002] = { original: { soft: "", dub: "https://doodstream.com/e/xkmgptr60uqp" } };
+EP_DB[003] = { original: { soft: "", dub: "https://doodstream.com/e/7wb05fofjfp2" } };
+EP_DB[004] = { original: { soft: "", dub: "https://doodstream.com/e/9cuzcutha6og" } };
+EP_DB[005] = { original: { soft: "https://doodstream.com/e/qdlzdfs596nm", dub: "https://doodstream.com/e/qdlzdfs596nm" } };
+EP_DB[006] = { original: { soft: "", dub: "https://doodstream.com/e/awkkoi8dwurh" } };
+EP_DB[007] = { original: { soft: "", dub: "https://doodstream.com/e/5i4xra06zarp" } };
+EP_DB[008] = { original: { soft: "", dub: "https://doodstream.com/e/tif2rks1k3sz" } };
+EP_DB[009] = { original: { soft: "", dub: "https://doodstream.com/e/9mcwrngweurb" } };
+EP_DB[010] = { original: { soft: "", dub: "https://doodstream.com/e/m1xw1n1a9o39" } };
+EP_DB[011] = { original: { soft: "", dub: "https://doodstream.com/e/41dmi9oe3oyd" } };
+EP_DB[012] = { original: { soft: "", dub: "https://doodstream.com/e/zmyh79uyl6t4" } };
+EP_DB[013] = { original: { soft: "", dub: "https://doodstream.com/e/xmgevh99tzc5" } };
+EP_DB[014] = { original: { soft: "", dub: "https://doodstream.com/e/gj1nbm7344hp" } };
+EP_DB[015] = { original: { soft: "", dub: "https://doodstream.com/e/5wiaaoprt1ra" } };
+EP_DB[016] = { original: { soft: "", dub: "https://doodstream.com/e/acrctmao45mz" } };
+EP_DB[017] = { original: { soft: "", dub: "https://doodstream.com/e/jhhyodv5ibb7" } };
+EP_DB[018] = { original: { soft: "", dub: "https://doodstream.com/e/u2zpjd2v2pgc" } };
+EP_DB[019] = { original: { soft: "", dub: "https://doodstream.com/e/g8sskdujcn3j" } };
+EP_DB[020] = { original: { soft: "", dub: "https://doodstream.com/e/dvuthfwby7wv" } };
+EP_DB[021] = { original: { soft: "", dub: "https://doodstream.com/e/ffjm59ghaw98" } };
+EP_DB[022] = { original: { soft: "", dub: "https://doodstream.com/e/5hnjn3cdca4n" } };
+EP_DB[023] = { original: { soft: "", dub: "https://doodstream.com/e/4uv3s8j0hiek" } };
+EP_DB[024] = { original: { soft: "", dub: "https://doodstream.com/e/ixifhpatfhkf" } };
+EP_DB[025] = { original: { soft: "", dub: "https://doodstream.com/e/tjdg7e10x987" } };
+EP_DB[026] = { original: { soft: "", dub: "https://doodstream.com/e/o0qbk21x4to1" } };
+EP_DB[027] = { original: { soft: "", dub: "https://doodstream.com/e/k3iaeojo4p9d" } };
+EP_DB[028] = { original: { soft: "", dub: "https://doodstream.com/e/oz3imdo3pyvk" } };
+EP_DB[029] = { original: { soft: "", dub: "https://doodstream.com/e/7lkaeysbtff2" } };
+EP_DB[030] = { original: { soft: "", dub: "https://doodstream.com/e/cxd0sie9yxhp" } };
+EP_DB[031] = { original: { soft: "https://doodstream.com/e/43ycfzlr9tdv", dub: "https://doodstream.com/e/43ycfzlr9tdv" } };
+EP_DB[032] = { original: { soft: "", dub: "https://doodstream.com/e/vxprig9wrrux" } };
+EP_DB[033] = { original: { soft: "", dub: "https://doodstream.com/e/ufc3yz6qarl6" } };
+EP_DB[034] = { original: { soft: "", dub: "https://doodstream.com/e/4s3t14w0ckna" } };
+EP_DB[035] = { original: { soft: "", dub: "https://doodstream.com/e/swoxozjblk5l" } };
+EP_DB[036] = { original: { soft: "", dub: "https://doodstream.com/e/5l8ak3ky69kj" } };
+EP_DB[037] = { original: { soft: "", dub: "https://doodstream.com/e/yktyn1932imx" } };
+EP_DB[038] = { original: { soft: "", dub: "https://doodstream.com/e/jp3o65fkml6z" } };
+EP_DB[039] = { original: { soft: "", dub: "https://doodstream.com/e/216uxq09ivrj" } };
+EP_DB[040] = { original: { soft: "", dub: "https://doodstream.com/e/8alzaw8wrzjr" } };
+EP_DB[041] = { original: { soft: "", dub: "https://doodstream.com/e/qziwaz04y9td" } };
+EP_DB[042] = { original: { soft: "", dub: "https://doodstream.com/e/0brzvjvbmv3o" } };
+EP_DB[043] = { original: { soft: "", dub: "https://doodstream.com/e/gc0a3icrq5qw" } };
+EP_DB[044] = { original: { soft: "", dub: "https://doodstream.com/e/f243vdgemm13" } };
+EP_DB[045] = { original: { soft: "", dub: "https://doodstream.com/e/i0a5qchpoqbh" } };
+EP_DB[046] = { original: { soft: "", dub: "https://doodstream.com/e/7onnq9dltyrg" } };
+EP_DB[047] = { original: { soft: "", dub: "https://doodstream.com/e/u6bogr13arja" } };
+EP_DB[048] = { original: { soft: "", dub: "https://doodstream.com/e/z2v0xbyr65zc" } };
+EP_DB[049] = { original: { soft: "", dub: "https://doodstream.com/e/us2gktjgudp5" } };
+EP_DB[050] = { original: { soft: "", dub: "https://doodstream.com/e/63xh5mg3fat1" } };
+EP_DB[051] = { original: { soft: "", dub: "https://doodstream.com/e/2qszfp75s230" } };
+EP_DB[052] = { original: { soft: "", dub: "https://doodstream.com/e/tpl3yqjrefab" } };
+EP_DB[053] = { original: { soft: "", dub: "https://doodstream.com/e/5pg16ofmdr4u" } };
+EP_DB[054] = { original: { soft: "", dub: "https://doodstream.com/e/y8nyi8wvwru8" } };
+EP_DB[055] = { original: { soft: "", dub: "https://doodstream.com/e/12o8qy3vxfd8" } };
+EP_DB[056] = { original: { soft: "", dub: "https://doodstream.com/e/9k3bq6uje89o" } };
+EP_DB[057] = { original: { soft: "", dub: "https://doodstream.com/e/vn75pcockntu" } };
+EP_DB[058] = { original: { soft: "", dub: "https://doodstream.com/e/nhc3d206bkaj" } };
+EP_DB[059] = { original: { soft: "", dub: "https://doodstream.com/e/fudkv070ffgi" } };
+EP_DB[060] = { original: { soft: "", dub: "https://doodstream.com/e/hhftv0j9351n" } };
+EP_DB[061] = { original: { soft: "", dub: "https://doodstream.com/e/11todrujc0xo" } };
+EP_DB[062] = { original: { soft: "", dub: "https://doodstream.com/e/md0e5rj4ijjv" } };
+EP_DB[063] = { original: { soft: "", dub: "https://doodstream.com/e/g1nw2r0w6qhz" } };
+EP_DB[064] = { original: { soft: "", dub: "https://doodstream.com/e/ln0qs6lufcjy" } };
+EP_DB[065] = { original: { soft: "", dub: "https://doodstream.com/e/wgnv1rf5j0ak" } };
+EP_DB[066] = { original: { soft: "", dub: "https://doodstream.com/e/oaf90wy9zm3i" } };
+EP_DB[067] = { original: { soft: "", dub: "https://doodstream.com/e/d8exv9m017lw" } };
+EP_DB[068] = { original: { soft: "https://doodstream.com/e/pgg9t97b56wr", dub: "https://doodstream.com/e/pgg9t97b56wr" } };
+EP_DB[069] = { original: { soft: "", dub: "https://doodstream.com/e/zd2xjniqbgka" } };
+EP_DB[070] = { original: { soft: "", dub: "https://doodstream.com/e/vqajg9cwkugb" } };
+EP_DB[071] = { original: { soft: "", dub: "https://doodstream.com/e/9vm4hkdpin37" } };
+EP_DB[072] = { original: { soft: "", dub: "https://doodstream.com/e/thxzcfwqh0pa" } };
+EP_DB[073] = { original: { soft: "", dub: "https://doodstream.com/e/wc9ftogphjkn" } };
+EP_DB[074] = { original: { soft: "", dub: "https://doodstream.com/e/4n1ebjfkeb97" } };
+EP_DB[075] = { original: { soft: "", dub: "https://doodstream.com/e/gijycemvuapf" } };
+EP_DB[076] = { original: { soft: "", dub: "https://doodstream.com/e/n424uiljvc1s" } };
+EP_DB[077] = { original: { soft: "", dub: "https://doodstream.com/e/wncvqzpwtfw2" } };
+EP_DB[078] = { original: { soft: "", dub: "https://doodstream.com/e/6pft27zlqk6b" } };
+EP_DB[079] = { original: { soft: "", dub: "https://doodstream.com/e/xx4oc4g70stk" } };
+EP_DB[080] = { original: { soft: "", dub: "https://doodstream.com/e/jxb5iveg595q" } };
+EP_DB[081] = { original: { soft: "", dub: "https://doodstream.com/e/bv768vybjozh" } };
+EP_DB[082] = { original: { soft: "", dub: "https://doodstream.com/e/deo63f4v2hvf" } };
+EP_DB[083] = { original: { soft: "", dub: "https://doodstream.com/e/68wj9xnp8jn9" } };
+EP_DB[084] = { original: { soft: "", dub: "https://doodstream.com/e/yyhrqov2o7o8" } };
+EP_DB[085] = { original: { soft: "", dub: "https://doodstream.com/e/l38c6l2r8mx8" } };
+EP_DB[086] = { original: { soft: "", dub: "https://doodstream.com/e/vu4giugix3k9" } };
+EP_DB[087] = { original: { soft: "https://doodstream.com/e/kz3bct6mocdx", dub: "https://doodstream.com/e/kz3bct6mocdx" } };
+EP_DB[088] = { original: { soft: "https://doodstream.com/e/zsk076lv5cgt", dub: "https://doodstream.com/e/zsk076lv5cgt" } };
+EP_DB[089] = { original: { soft: "", dub: "https://doodstream.com/e/fugcunfvbkym" } };
+EP_DB[090] = { original: { soft: "", dub: "https://doodstream.com/e/em29mu7cg01v" } };
+EP_DB[091] = { original: { soft: "", dub: "https://doodstream.com/e/dpdpby25e6wa" } };
+EP_DB[092] = { original: { soft: "", dub: "https://doodstream.com/e/gweowe44fbkd" } };
+EP_DB[093] = { original: { soft: "", dub: "https://doodstream.com/e/yqqrxdwmb078" } };
+EP_DB[094] = { original: { soft: "", dub: "https://doodstream.com/e/btcmi6x7d0ur" } };
+EP_DB[095] = { original: { soft: "", dub: "https://doodstream.com/e/f1exv41br9mi" } };
+EP_DB[096] = { original: { soft: "", dub: "https://doodstream.com/e/iuqmk51t5e3p" } };
+EP_DB[097] = { original: { soft: "", dub: "https://doodstream.com/e/xv2co3de819j" } };
+EP_DB[098] = { original: { soft: "", dub: "https://doodstream.com/e/xq008l5kxga8" } };
+EP_DB[099] = { original: { soft: "", dub: "https://doodstream.com/e/8jh58m2tnucu" } };
+EP_DB[100] = { original: { soft: "", dub: "https://doodstream.com/e/6gt1l64cll99" } };
+EP_DB[101] = { original: { soft: "", dub: "https://doodstream.com/e/fgexqbctz5fm" } };
+EP_DB[102] = { original: { soft: "", dub: "https://doodstream.com/e/0icc5s26c1j2" } };
+EP_DB[103] = { original: { soft: "", dub: "https://doodstream.com/e/zq2sgy9gbbp3" } };
+EP_DB[104] = { original: { soft: "", dub: "https://doodstream.com/e/drrgrdu2qbko" } };
+EP_DB[105] = { original: { soft: "", dub: "https://doodstream.com/e/sfstqgvptlh9" } };
+EP_DB[106] = { original: { soft: "", dub: "https://doodstream.com/e/qq1uxzoe8bor" } };
+EP_DB[107] = { original: { soft: "", dub: "https://doodstream.com/e/0qq5068ntdhy" } };
+EP_DB[108] = { original: { soft: "", dub: "https://doodstream.com/e/8hpc22022ag0" } };
+EP_DB[109] = { original: { soft: "", dub: "https://doodstream.com/e/tkyb9ns69pjr" } };
+EP_DB[110] = { original: { soft: "", dub: "https://doodstream.com/e/fque7x8tjy35" } };
+EP_DB[111] = { original: { soft: "", dub: "https://doodstream.com/e/836lq8lik2lo" } };
+EP_DB[112] = { original: { soft: "", dub: "https://doodstream.com/e/ec9mqt2w2zin" } };
+EP_DB[113] = { original: { soft: "", dub: "https://doodstream.com/e/8ewfq5dgciz0" } };
+EP_DB[114] = { original: { soft: "", dub: "https://doodstream.com/e/ammclg8ip42j" } };
+EP_DB[115] = { original: { soft: "", dub: "https://doodstream.com/e/v14e7nq570d0" } };
+EP_DB[116] = { original: { soft: "", dub: "https://doodstream.com/e/ssyezefqjqmw" } };
+EP_DB[117] = { original: { soft: "", dub: "https://doodstream.com/e/ikyjg1020l7n" } };
+EP_DB[118] = { original: { soft: "", dub: "https://doodstream.com/e/0o53f4baeato" } };
+EP_DB[119] = { original: { soft: "", dub: "https://doodstream.com/e/6dnpam8h5qvi" } };
+EP_DB[120] = { original: { soft: "", dub: "https://doodstream.com/e/6uxzq5u5ybqe" } };
+EP_DB[121] = { original: { soft: "", dub: "https://doodstream.com/e/14xmtrpzkcxk" } };
+EP_DB[122] = { original: { soft: "", dub: "https://doodstream.com/e/ysdyls4k13rd" } };
+EP_DB[123] = { original: { soft: "", dub: "https://doodstream.com/e/d1ldo2q42p5a" } };
+EP_DB[124] = { original: { soft: "", dub: "https://doodstream.com/e/j54087x3yo84" } };
+EP_DB[125] = { original: { soft: "", dub: "https://doodstream.com/e/8ew73rpejbfd" } };
+EP_DB[126] = { original: { soft: "", dub: "https://doodstream.com/e/ahyg1yfr7h5p" } };
+EP_DB[127] = { original: { soft: "", dub: "https://doodstream.com/e/r7xvp46flq9a" } };
+EP_DB[128] = { original: { soft: "", dub: "https://doodstream.com/e/9kktfsik2qga" } };
+EP_DB[129] = { original: { soft: "", dub: "https://doodstream.com/e/zjmsom8pe2rj" } };
+EP_DB[130] = { original: { soft: "", dub: "https://doodstream.com/e/1859u6ycia1v" } };
+        // EP_DB END
+
+        const EP_TITLES_DCW = {};
+        const OVA_POSTERS = {};
+
+        function xor_decrypt(encoded_data, key) {
+            try {
+                let data = atob(encoded_data);
+                let result = "";
+                for (let i = 0; i < data.length; i++) {
+                    result += String.fromCharCode(data.charCodeAt(i) ^ key.charCodeAt(i % key.length));
+                }
+                return result;
+            } catch (e) {
+                console.error("Decryption failed", e);
+                return "";
+            }
+        }
+
+        async function sha256(message) {
+            const msgBuffer = new TextEncoder().encode(message);
+            const hashBuffer = await crypto.subtle.digest('SHA-256', msgBuffer);
+            const hashArray = Array.from(new Uint8Array(hashBuffer));
+            const hashHex = hashArray.map(b => b.toString(16).padStart(2, '0')).join('');
+            return hashHex;
+        }
+
+        function xor_encrypt(data, key) {
+            let result = "";
+            for (let i = 0; i < data.length; i++) {
+                result += String.fromCharCode(data.charCodeAt(i) ^ key.charCodeAt(i % key.length));
+            }
+            return btoa(result);
+        }
+
+        async function checkPassword() {
+            const pass = document.getElementById('site-pass').value;
+            const hashed = await sha256(pass);
+            const encrypted = xor_encrypt(hashed, PASS_KEY);
+            if (encrypted === ENCRYPTED_PASS_HASH) {
+                document.getElementById('passModal').style.display = 'none';
+                localStorage.setItem('conan_auth', 'true');
+                renderEpisodes();
+            } else {
+                alert("Incorrect password!");
+            }
+        }
+
+        function renderEpisodes() {
+            const list = document.getElementById('episode-list');
+            list.innerHTML = '';
+            const allEps = new Set([...Object.keys(ENCRYPTED_REMASTERED_HARD), ...Object.keys(EP_DB)]);
+            Array.from(allEps).sort((a, b) => b - a).forEach(ep => {
+                const card = document.createElement('div');
+                card.className = 'episode-card';
+                const title = EP_TITLES_DCW[ep] || `Episode ${ep}`;
+                const poster = OVA_POSTERS[ep] || "https://via.placeholder.com/200x300?text=Detective+Conan";
+                card.innerHTML = `
+                    <img src="${poster}" alt="${title}">
+                    <h3>${title}</h3>
+                    <p>Episode ${ep}</p>
+                `;
+                if (ENCRYPTED_REMASTERED_HARD[ep]) {
+                    const btn = document.createElement('a');
+                    btn.className = 'btn';
+                    btn.innerText = 'Watch Hard Sub';
+                    btn.onclick = () => playVideo(xor_decrypt(ENCRYPTED_REMASTERED_HARD[ep], XOR_KEY_URL));
+                    card.appendChild(btn);
+                }
+                if (EP_DB[ep] && EP_DB[ep].original.soft) {
+                    const btn = document.createElement('a');
+                    btn.className = 'btn';
+                    btn.style.background = '#007bff';
+                    btn.innerText = 'Watch Soft Sub';
+                    btn.onclick = () => playVideo(EP_DB[ep].original.soft);
+                    card.appendChild(btn);
+                }
+                if (EP_DB[ep] && EP_DB[ep].original.dub) {
+                    const btn = document.createElement('a');
+                    btn.className = 'btn';
+                    btn.style.background = '#28a745';
+                    btn.innerText = 'Watch Dub';
+                    btn.onclick = () => playVideo(EP_DB[ep].original.dub);
+                    card.appendChild(btn);
+                }
+                list.appendChild(card);
+            });
+        }
+
+        function playVideo(url) {
+            if (!url) return;
+            const modal = document.getElementById('player-modal');
+            const container = document.getElementById('video-player');
+            container.innerHTML = `<iframe src="${url}" allowfullscreen></iframe>`;
+            modal.style.display = 'flex';
+        }
+
+        document.getElementById('close-player').onclick = () => {
+            document.getElementById('player-modal').style.display = 'none';
+            document.getElementById('video-player').innerHTML = '';
+        };
+
+        window.onload = () => {
+            if (localStorage.getItem('conan_auth') === 'true') {
+                renderEpisodes();
+            } else {
+                document.getElementById('passModal').style.display = 'flex';
+            }
+        };
+    </script>
+</body>
+</html>
