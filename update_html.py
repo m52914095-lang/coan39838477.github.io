@@ -7,7 +7,7 @@ import argparse
 
 # --- CONFIGURATION ---
 DOOD_API_KEY = os.getenv("DOOD_API_KEY")
-HTML_FILE = "index_final.html"
+HTML_FILE = "index.html"
 XOR_KEY_URL = "DetectiveConan2024"
 
 # --- UTILS ---
