@@ -510,11 +510,14 @@
         <!-- Sidebar -->
         <aside class="sidebar" id="epSidebar">
           <div class="sidebar-head">
-            <div style="font-weight:1000">EPISODES 1–1191</div>
+            <div style="font-weight:1000" id="epSidebarTitle">EPISODES</div>
             <div class="row">
               <input id="epFilter" placeholder="Filter by name or number…" oninput="renderEpisodeList()">
             </div>
-            <select id="epJump" onchange="loadEpisode(parseInt(this.value))"></select>
+            <div class="row">
+              <select id="epRangeSel" onchange="setEpisodeRange(parseInt(this.value,10))"></select>
+              <select id="epJump" onchange="loadEpisode(parseInt(this.value,10))"></select>
+            </div>
           </div>
           <div class="ep-list" id="epList"></div>
         </aside>
@@ -580,10 +583,23 @@
     });
 
     // Original HARD SUB links (provided by user)
-    MOVIE_DB[1].original.hard = "https://myvidplay.com/e/i5imi0qx8kn5"; // Movie 1 Original Hard Sub
-    MOVIE_DB[2].original.hard = "https://myvidplay.com/e/qessnponwu4y"; // Movie 2 Original Hard Sub
-    MOVIE_DB[3].original.hard = "https://myvidplay.com/e/axx6ie7gzr71"; // Movie 3 Original Hard Sub
+    MOVIE_DB[1].original.hard = "https://myvidplay.com/e/7nxlured4xdt"; // Movie 1 Original Hard Sub
+    MOVIE_DB[2].original.hard = "https://myvidplay.com/e/w7cezqc82k2b"; // Movie 2 Original Hard Sub
+    MOVIE_DB[3].original.hard = "https://myvidplay.com/e/0aolh7s78pdx"; // Movie 3 Original Hard Sub
 
+    MOVIE_DB[4].original.hard = "https://myvidplay.com/e/6q49phwyi1jv"; // Movie 4 Original Hard Sub
+    MOVIE_DB[5].original.hard = "https://myvidplay.com/e/bp2ptxrbn54r"; // Movie 5 Original Hard Sub
+    MOVIE_DB[7].original.hard = "https://myvidplay.com/e/4iogzp1bjayt"; // Movie 7 Original Hard Sub
+    MOVIE_DB[8].original.hard = "https://myvidplay.com/e/8vvava1ce65a"; // Movie 8 Original Hard Sub
+    MOVIE_DB[9].original.hard = "https://myvidplay.com/e/zljhbotsqui9"; // Movie 9 Original Hard Sub
+    MOVIE_DB[10].original.hard = "https://myvidplay.com/e/uuxqlnsd0aot"; // Movie 10 Original Hard Sub
+    MOVIE_DB[11].original.hard = "https://myvidplay.com/e/1fmdehsru4t7"; // Movie 11 Original Hard Sub
+    MOVIE_DB[12].original.hard = "https://myvidplay.com/e/9i4r7m4b7n3g"; // Movie 12 Original Hard Sub
+    MOVIE_DB[13].original.hard = "https://myvidplay.com/e/ta24df6l7x7l"; // Movie 13 Original Hard Sub
+    MOVIE_DB[14].original.hard = "https://myvidplay.com/e/i1kmijrpgfcc"; // Movie 14 Original Hard Sub
+    MOVIE_DB[15].original.hard = "https://myvidplay.com/e/qzojtkqha5eo"; // Movie 15 Original Hard Sub
+    MOVIE_DB[18].original.hard = "https://myvidplay.com/e/gfzd1hsrstky"; // Movie 18 Original Hard Sub
+    MOVIE_DB[19].original.hard = "https://myvidplay.com/e/ce7kxf46n4an"; // Movie 19 Original Hard Sub
     function hasMovieLink(id){
       const e = MOVIE_DB[id] || {};
       const o = e.original || {};
@@ -636,128 +652,128 @@
       { id:4, title:"The Culprit Hanzawa", released:"2022", runtime:"12 eps", url:"", type:"spinoff", poster:"https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQTnofI9t3IHf3ylUGddYdp5hl4Ok0IhiGt8vhRlsEIZubOY53jEl0SmyCNnTFu6TRc1VEWsqHijMhGL3NsJHhHUUVOetrt6HQ3N0JqQQ&s=10" }
     ];
 
-    // EPISODES 1–1191. Selection 1–100 for quick access. Titles: Detective Conan World.
-    const EP_MAX = 1191;
+    // EPISODES max is auto-expanded from EP_DB so new entries (e.g., 1194+) are immediately visible.
+    let EP_MAX = 1193;
     const EP_SELECTION = 100;
 
     // Your original-dub links (episode 1 + 2-30) from your base file.
     const EP_DB = {};
-    EP_DB[1193] = {"original": {"hard": "https://doodstream.com/e/ywike1tso4l6"}, "remastered": {}};
-    EP_DB[1] = {"original": {"dub": "https://doodstream.com/e/5adljjnnxwyq"}, "remastered": {"hard": "https://doodstream.com/e/rn6jnmy9b6u6"}};
-    EP_DB[2] = {"original": {"dub": "https://doodstream.com/e/xkmgptr60uqp"}, "remastered": {}};
-    EP_DB[3] = {"original": {"dub": "https://doodstream.com/e/7wb05fofjfp2"}, "remastered": {}};
-    EP_DB[4] = {"original": {"dub": "https://doodstream.com/e/9cuzcutha6og"}, "remastered": {"hard": "https://doodstream.com/e/ca8vl63d09nc"}};
-    EP_DB[5] = {"original": {"dub": "https://doodstream.com/e/qdlzdfs596nm", "soft": "https://doodstream.com/e/qdlzdfs596nm"}, "remastered": {}};
-    EP_DB[6] = {"original": {"dub": "https://doodstream.com/e/awkkoi8dwurh"}, "remastered": {}};
-    EP_DB[7] = {"original": {"dub": "https://doodstream.com/e/5i4xra06zarp"}, "remastered": {}};
-    EP_DB[8] = {"original": {"dub": "https://doodstream.com/e/tif2rks1k3sz"}, "remastered": {}};
-    EP_DB[9] = {"original": {"dub": "https://doodstream.com/e/9mcwrngweurb"}, "remastered": {}};
-    EP_DB[10] = {"original": {"dub": "https://doodstream.com/e/m1xw1n1a9o39"}, "remastered": {}};
-    EP_DB[11] = {"original": {"dub": "https://doodstream.com/e/41dmi9oe3oyd"}, "remastered": {}};
-    EP_DB[12] = {"original": {"dub": "https://doodstream.com/e/zmyh79uyl6t4"}, "remastered": {}};
-    EP_DB[13] = {"original": {"dub": "https://doodstream.com/e/xmgevh99tzc5"}, "remastered": {}};
-    EP_DB[14] = {"original": {"dub": "https://doodstream.com/e/gj1nbm7344hp"}, "remastered": {}};
-    EP_DB[15] = {"original": {"dub": "https://doodstream.com/e/5wiaaoprt1ra"}, "remastered": {}};
-    EP_DB[16] = {"original": {"dub": "https://doodstream.com/e/acrctmao45mz"}, "remastered": {}};
-    EP_DB[17] = {"original": {"dub": "https://doodstream.com/e/jhhyodv5ibb7"}, "remastered": {}};
-    EP_DB[18] = {"original": {"dub": "https://doodstream.com/e/u2zpjd2v2pgc"}, "remastered": {}};
-    EP_DB[19] = {"original": {"dub": "https://doodstream.com/e/g8sskdujcn3j"}, "remastered": {}};
-    EP_DB[20] = {"original": {"dub": "https://doodstream.com/e/dvuthfwby7wv"}, "remastered": {}};
-    EP_DB[21] = {"original": {"dub": "https://doodstream.com/e/ffjm59ghaw98"}, "remastered": {}};
-    EP_DB[22] = {"original": {"dub": "https://doodstream.com/e/5hnjn3cdca4n"}, "remastered": {}};
-    EP_DB[23] = {"original": {"dub": "https://doodstream.com/e/4uv3s8j0hiek"}, "remastered": {}};
-    EP_DB[24] = {"original": {"dub": "https://doodstream.com/e/ixifhpatfhkf"}, "remastered": {}};
-    EP_DB[25] = {"original": {"dub": "https://doodstream.com/e/tjdg7e10x987"}, "remastered": {}};
-    EP_DB[26] = {"original": {"dub": "https://doodstream.com/e/o0qbk21x4to1"}, "remastered": {}};
-    EP_DB[27] = {"original": {"dub": "https://doodstream.com/e/k3iaeojo4p9d"}, "remastered": {}};
-    EP_DB[28] = {"original": {"dub": "https://doodstream.com/e/oz3imdo3pyvk", "hard": "https://doodstream.com/e/oz3imdo3pyvk"}, "remastered": {}};
-    EP_DB[29] = {"original": {"dub": "https://doodstream.com/e/7lkaeysbtff2", "hard": "https://doodstream.com/e/7lkaeysbtff2"}, "remastered": {}};
-    EP_DB[30] = {"original": {"dub": "https://doodstream.com/e/cxd0sie9yxhp"}, "remastered": {}};
-    EP_DB[31] = {"original": {"dub": "https://doodstream.com/e/43ycfzlr9tdv", "soft": "https://doodstream.com/e/43ycfzlr9tdv"}, "remastered": {}};
-    EP_DB[32] = {"original": {"dub": "https://doodstream.com/e/vxprig9wrrux"}, "remastered": {}};
-    EP_DB[33] = {"original": {"dub": "https://doodstream.com/e/ufc3yz6qarl6"}, "remastered": {}};
-    EP_DB[34] = {"original": {"dub": "https://doodstream.com/e/4s3t14w0ckna"}, "remastered": {}};
-    EP_DB[35] = {"original": {"dub": "https://doodstream.com/e/swoxozjblk5l"}, "remastered": {}};
-    EP_DB[36] = {"original": {"dub": "https://doodstream.com/e/5l8ak3ky69kj"}, "remastered": {}};
-    EP_DB[37] = {"original": {"dub": "https://doodstream.com/e/yktyn1932imx"}, "remastered": {}};
-    EP_DB[38] = {"original": {"dub": "https://doodstream.com/e/jp3o65fkml6z"}, "remastered": {}};
-    EP_DB[39] = {"original": {"dub": "https://doodstream.com/e/216uxq09ivrj"}, "remastered": {}};
-    EP_DB[40] = {"original": {"dub": "https://doodstream.com/e/8alzaw8wrzjr"}, "remastered": {}};
-    EP_DB[41] = {"original": {"dub": "https://doodstream.com/e/qziwaz04y9td"}, "remastered": {}};
-    EP_DB[42] = {"original": {"dub": "https://doodstream.com/e/0brzvjvbmv3o"}, "remastered": {}};
-    EP_DB[43] = {"original": {"dub": "https://doodstream.com/e/gc0a3icrq5qw"}, "remastered": {}};
-    EP_DB[44] = {"original": {"dub": "https://doodstream.com/e/f243vdgemm13"}, "remastered": {}};
-    EP_DB[45] = {"original": {"dub": "https://doodstream.com/e/i0a5qchpoqbh"}, "remastered": {}};
-    EP_DB[46] = {"original": {"dub": "https://doodstream.com/e/7onnq9dltyrg"}, "remastered": {}};
-    EP_DB[47] = {"original": {"dub": "https://doodstream.com/e/u6bogr13arja"}, "remastered": {}};
-    EP_DB[48] = {"original": {"dub": "https://doodstream.com/e/z2v0xbyr65zc"}, "remastered": {}};
-    EP_DB[49] = {"original": {"dub": "https://doodstream.com/e/us2gktjgudp5"}, "remastered": {}};
-    EP_DB[50] = {"original": {"dub": "https://doodstream.com/e/63xh5mg3fat1"}, "remastered": {}};
-    EP_DB[51] = {"original": {"dub": "https://doodstream.com/e/2qszfp75s230"}, "remastered": {}};
-    EP_DB[52] = {"original": {"dub": "https://doodstream.com/e/tpl3yqjrefab"}, "remastered": {}};
-    EP_DB[53] = {"original": {"dub": "https://doodstream.com/e/5pg16ofmdr4u"}, "remastered": {}};
-    EP_DB[54] = {"original": {"dub": "https://doodstream.com/e/y8nyi8wvwru8"}, "remastered": {}};
-    EP_DB[55] = {"original": {"dub": "https://doodstream.com/e/12o8qy3vxfd8"}, "remastered": {}};
-    EP_DB[56] = {"original": {"dub": "https://doodstream.com/e/9k3bq6uje89o"}, "remastered": {}};
-    EP_DB[57] = {"original": {"dub": "https://doodstream.com/e/vn75pcockntu"}, "remastered": {}};
-    EP_DB[58] = {"original": {"dub": "https://doodstream.com/e/nhc3d206bkaj"}, "remastered": {}};
-    EP_DB[59] = {"original": {"dub": "https://doodstream.com/e/fudkv070ffgi"}, "remastered": {}};
-    EP_DB[60] = {"original": {"dub": "https://doodstream.com/e/hhftv0j9351n"}, "remastered": {}};
-    EP_DB[61] = {"original": {"dub": "https://doodstream.com/e/11todrujc0xo"}, "remastered": {}};
-    EP_DB[62] = {"original": {"dub": "https://doodstream.com/e/md0e5rj4ijjv"}, "remastered": {}};
-    EP_DB[63] = {"original": {"dub": "https://doodstream.com/e/g1nw2r0w6qhz"}, "remastered": {}};
-    EP_DB[64] = {"original": {"dub": "https://doodstream.com/e/ln0qs6lufcjy"}, "remastered": {}};
-    EP_DB[65] = {"original": {"dub": "https://doodstream.com/e/wgnv1rf5j0ak"}, "remastered": {}};
-    EP_DB[66] = {"original": {"dub": "https://doodstream.com/e/oaf90wy9zm3i"}, "remastered": {}};
-    EP_DB[67] = {"original": {"dub": "https://doodstream.com/e/d8exv9m017lw"}, "remastered": {}};
-    EP_DB[68] = {"original": {"dub": "https://doodstream.com/e/pgg9t97b56wr", "soft": "https://doodstream.com/e/pgg9t97b56wr"}, "remastered": {}};
-    EP_DB[69] = {"original": {"dub": "https://doodstream.com/e/zd2xjniqbgka"}, "remastered": {}};
-    EP_DB[70] = {"original": {"dub": "https://doodstream.com/e/vqajg9cwkugb"}, "remastered": {}};
-    EP_DB[71] = {"original": {"dub": "https://doodstream.com/e/9vm4hkdpin37"}, "remastered": {}};
-    EP_DB[72] = {"original": {"dub": "https://doodstream.com/e/thxzcfwqh0pa"}, "remastered": {}};
-    EP_DB[73] = {"original": {"dub": "https://doodstream.com/e/wc9ftogphjkn"}, "remastered": {}};
-    EP_DB[74] = {"original": {"dub": "https://doodstream.com/e/4n1ebjfkeb97"}, "remastered": {}};
-    EP_DB[75] = {"original": {"dub": "https://doodstream.com/e/gijycemvuapf"}, "remastered": {}};
-    EP_DB[76] = {"original": {"dub": "https://doodstream.com/e/n424uiljvc1s"}, "remastered": {}};
-    EP_DB[77] = {"original": {"dub": "https://doodstream.com/e/wncvqzpwtfw2"}, "remastered": {}};
-    EP_DB[78] = {"original": {"dub": "https://doodstream.com/e/6pft27zlqk6b"}, "remastered": {}};
-    EP_DB[79] = {"original": {"dub": "https://doodstream.com/e/xx4oc4g70stk"}, "remastered": {}};
-    EP_DB[80] = {"original": {"dub": "https://doodstream.com/e/jxb5iveg595q"}, "remastered": {}};
-    EP_DB[81] = {"original": {"dub": "https://doodstream.com/e/bv768vybjozh"}, "remastered": {}};
-    EP_DB[82] = {"original": {"dub": "https://doodstream.com/e/deo63f4v2hvf"}, "remastered": {}};
-    EP_DB[83] = {"original": {"dub": "https://doodstream.com/e/68wj9xnp8jn9"}, "remastered": {}};
-    EP_DB[84] = {"original": {"dub": "https://doodstream.com/e/yyhrqov2o7o8"}, "remastered": {}};
-    EP_DB[85] = {"original": {"dub": "https://doodstream.com/e/l38c6l2r8mx8"}, "remastered": {}};
-    EP_DB[86] = {"original": {"dub": "https://doodstream.com/e/vu4giugix3k9"}, "remastered": {}};
-    EP_DB[87] = {"original": {"dub": "https://doodstream.com/e/kz3bct6mocdx", "soft": "https://doodstream.com/e/kz3bct6mocdx"}, "remastered": {}};
-    EP_DB[88] = {"original": {"dub": "https://doodstream.com/e/zsk076lv5cgt", "soft": "https://doodstream.com/e/zsk076lv5cgt"}, "remastered": {}};
+    EP_DB[1193] = {"original": {"hard": "https://myvidplay.com/e/ywike1tso4l6"}, "remastered": {}};
+    EP_DB[1] = {"original": {"dub": "https://doodstream.com/e/5adljjnnxwyq", "hard": "https://myvidplay.com/e/vgb3pasoehz5"}, "remastered": {"hard": "https://doodstream.com/e/rn6jnmy9b6u6"}};
+    EP_DB[2] = {"original": {"dub": "https://doodstream.com/e/xkmgptr60uqp", "hard": "https://myvidplay.com/e/xsacr2ywi5s2"}, "remastered": {}};
+    EP_DB[3] = {"original": {"dub": "https://doodstream.com/e/7wb05fofjfp2", "hard": "https://myvidplay.com/e/vto3oonp7jwt"}, "remastered": {}};
+    EP_DB[4] = {"original": {"dub": "https://doodstream.com/e/9cuzcutha6og", "hard": "https://myvidplay.com/e/uzvovubo7vt9"}, "remastered": {"hard": "https://doodstream.com/e/ca8vl63d09nc"}};
+    EP_DB[5] = {"original": {"dub": "https://doodstream.com/e/qdlzdfs596nm", "soft": "https://doodstream.com/e/qdlzdfs596nm", "hard": "https://myvidplay.com/e/0m1bpd78gk96"}, "remastered": {}};
+    EP_DB[6] = {"original": {"dub": "https://doodstream.com/e/awkkoi8dwurh", "hard": "https://myvidplay.com/e/nstz2ao1ucxn"}, "remastered": {}};
+    EP_DB[7] = {"original": {"dub": "https://doodstream.com/e/5i4xra06zarp", "hard": "https://myvidplay.com/e/5c1gcf3ipkbt"}, "remastered": {}};
+    EP_DB[8] = {"original": {"dub": "https://doodstream.com/e/tif2rks1k3sz", "hard": "https://myvidplay.com/e/kov45fdx5b4r"}, "remastered": {}};
+    EP_DB[9] = {"original": {"dub": "https://doodstream.com/e/9mcwrngweurb", "hard": "https://myvidplay.com/e/py44xiqpw03h"}, "remastered": {}};
+    EP_DB[10] = {"original": {"dub": "https://doodstream.com/e/m1xw1n1a9o39", "hard": "https://myvidplay.com/e/tzpeyisjw2j0"}, "remastered": {}};
+    EP_DB[11] = {"original": {"dub": "https://doodstream.com/e/41dmi9oe3oyd", "hard": "https://myvidplay.com/e/17ymrrxxizih"}, "remastered": {}};
+    EP_DB[12] = {"original": {"dub": "https://doodstream.com/e/zmyh79uyl6t4", "hard": "https://myvidplay.com/e/9dkbatvelkrk"}, "remastered": {}};
+    EP_DB[13] = {"original": {"dub": "https://doodstream.com/e/xmgevh99tzc5", "hard": "https://myvidplay.com/e/e260od5nj8np"}, "remastered": {}};
+    EP_DB[14] = {"original": {"dub": "https://doodstream.com/e/gj1nbm7344hp", "hard": "https://myvidplay.com/e/kif58e2wh99y"}, "remastered": {}};
+    EP_DB[15] = {"original": {"dub": "https://doodstream.com/e/5wiaaoprt1ra", "hard": "https://myvidplay.com/e/dun7jc3j3ndl"}, "remastered": {}};
+    EP_DB[16] = {"original": {"dub": "https://doodstream.com/e/acrctmao45mz", "hard": "https://myvidplay.com/e/u4i0djfhtiqs"}, "remastered": {}};
+    EP_DB[17] = {"original": {"dub": "https://doodstream.com/e/jhhyodv5ibb7", "hard": "https://myvidplay.com/e/5zfwzjngqg00"}, "remastered": {}};
+    EP_DB[18] = {"original": {"dub": "https://doodstream.com/e/u2zpjd2v2pgc", "hard": "https://myvidplay.com/e/9mrczhpop2ga"}, "remastered": {}};
+    EP_DB[19] = {"original": {"dub": "https://doodstream.com/e/g8sskdujcn3j", "hard": "https://myvidplay.com/e/5gnmposs9thy"}, "remastered": {}};
+    EP_DB[20] = {"original": {"dub": "https://doodstream.com/e/dvuthfwby7wv", "hard": "https://myvidplay.com/e/j2wd91xh734j"}, "remastered": {}};
+    EP_DB[21] = {"original": {"dub": "https://doodstream.com/e/ffjm59ghaw98", "hard": "https://myvidplay.com/e/iqc3c0w46svg"}, "remastered": {}};
+    EP_DB[22] = {"original": {"dub": "https://doodstream.com/e/5hnjn3cdca4n", "hard": "https://myvidplay.com/e/rfg58w4bh7qi"}, "remastered": {}};
+    EP_DB[23] = {"original": {"dub": "https://doodstream.com/e/4uv3s8j0hiek", "hard": "https://myvidplay.com/e/82spyrjv165u"}, "remastered": {}};
+    EP_DB[24] = {"original": {"dub": "https://doodstream.com/e/ixifhpatfhkf", "hard": "https://myvidplay.com/e/hwmkjs8sp7p8"}, "remastered": {}};
+    EP_DB[25] = {"original": {"dub": "https://doodstream.com/e/tjdg7e10x987", "hard": "https://myvidplay.com/e/qoi2sfx9yc10"}, "remastered": {}};
+    EP_DB[26] = {"original": {"dub": "https://doodstream.com/e/o0qbk21x4to1", "hard": "https://myvidplay.com/e/gfvq4inwaufg"}, "remastered": {}};
+    EP_DB[27] = {"original": {"dub": "https://doodstream.com/e/k3iaeojo4p9d", "hard": "https://myvidplay.com/e/96eclj8zhgfh"}, "remastered": {}};
+    EP_DB[28] = {"original": {"dub": "https://doodstream.com/e/oz3imdo3pyvk", "hard": "https://myvidplay.com/e/zlwfyyekqyqh"}, "remastered": {}};
+    EP_DB[29] = {"original": {"dub": "https://doodstream.com/e/7lkaeysbtff2", "hard": "https://myvidplay.com/e/m0ujokxafa39"}, "remastered": {}};
+    EP_DB[30] = {"original": {"dub": "https://doodstream.com/e/cxd0sie9yxhp", "hard": "https://myvidplay.com/e/73yvszk30g4u"}, "remastered": {}};
+    EP_DB[31] = {"original": {"dub": "https://doodstream.com/e/43ycfzlr9tdv", "soft": "https://doodstream.com/e/43ycfzlr9tdv", "hard": "https://myvidplay.com/e/wb1g1mhg8uky"}, "remastered": {}};
+    EP_DB[32] = {"original": {"dub": "https://doodstream.com/e/vxprig9wrrux", "hard": "https://myvidplay.com/e/efpb6mnjtba9"}, "remastered": {}};
+    EP_DB[33] = {"original": {"dub": "https://doodstream.com/e/ufc3yz6qarl6", "hard": "https://myvidplay.com/e/6dl3xvufhxjy"}, "remastered": {}};
+    EP_DB[34] = {"original": {"dub": "https://doodstream.com/e/4s3t14w0ckna", "hard": "https://myvidplay.com/e/q8ds7bzzw72i"}, "remastered": {}};
+    EP_DB[35] = {"original": {"dub": "https://doodstream.com/e/swoxozjblk5l", "hard": "https://myvidplay.com/e/ny74f4b7my1i"}, "remastered": {}};
+    EP_DB[36] = {"original": {"dub": "https://doodstream.com/e/5l8ak3ky69kj", "hard": "https://myvidplay.com/e/pneh75uxj4lu"}, "remastered": {}};
+    EP_DB[37] = {"original": {"dub": "https://doodstream.com/e/yktyn1932imx", "hard": "https://myvidplay.com/e/gfcx34twystv"}, "remastered": {}};
+    EP_DB[38] = {"original": {"dub": "https://doodstream.com/e/jp3o65fkml6z", "hard": "https://myvidplay.com/e/e9snsznc4dga"}, "remastered": {}};
+    EP_DB[39] = {"original": {"dub": "https://doodstream.com/e/216uxq09ivrj", "hard": "https://myvidplay.com/e/tlv1du2vbwi2"}, "remastered": {}};
+    EP_DB[40] = {"original": {"dub": "https://doodstream.com/e/8alzaw8wrzjr", "hard": "https://myvidplay.com/e/41npblu1vljo"}, "remastered": {}};
+    EP_DB[41] = {"original": {"dub": "https://doodstream.com/e/qziwaz04y9td", "hard": "https://myvidplay.com/e/xzp8nchm8rre"}, "remastered": {}};
+    EP_DB[42] = {"original": {"dub": "https://doodstream.com/e/0brzvjvbmv3o", "hard": "https://myvidplay.com/e/y9je5kk68ckn"}, "remastered": {}};
+    EP_DB[43] = {"original": {"dub": "https://doodstream.com/e/gc0a3icrq5qw", "hard": "https://myvidplay.com/e/lh7jqculvayp"}, "remastered": {}};
+    EP_DB[44] = {"original": {"dub": "https://doodstream.com/e/f243vdgemm13", "hard": "https://myvidplay.com/e/5vnhdwbdfzw3"}, "remastered": {}};
+    EP_DB[45] = {"original": {"dub": "https://doodstream.com/e/i0a5qchpoqbh", "hard": "https://myvidplay.com/e/oxzbqjdkbq5u"}, "remastered": {}};
+    EP_DB[46] = {"original": {"dub": "https://doodstream.com/e/7onnq9dltyrg", "hard": "https://myvidplay.com/e/haiaduuaaiv2"}, "remastered": {}};
+    EP_DB[47] = {"original": {"dub": "https://doodstream.com/e/u6bogr13arja", "hard": "https://myvidplay.com/e/qrk5g8le32v5"}, "remastered": {}};
+    EP_DB[48] = {"original": {"dub": "https://doodstream.com/e/z2v0xbyr65zc", "hard": "https://myvidplay.com/e/a7uq65s5bv48"}, "remastered": {}};
+    EP_DB[49] = {"original": {"dub": "https://doodstream.com/e/us2gktjgudp5", "hard": "https://myvidplay.com/e/4a2iswydvgiy"}, "remastered": {}};
+    EP_DB[50] = {"original": {"dub": "https://doodstream.com/e/63xh5mg3fat1", "hard": "https://myvidplay.com/e/25yp0zmu1un8"}, "remastered": {}};
+    EP_DB[51] = {"original": {"dub": "https://doodstream.com/e/2qszfp75s230", "hard": "https://myvidplay.com/e/s5gx80dypl6s"}, "remastered": {}};
+    EP_DB[52] = {"original": {"dub": "https://doodstream.com/e/tpl3yqjrefab", "hard": "https://myvidplay.com/e/h2k5rxcouoz0"}, "remastered": {}};
+    EP_DB[53] = {"original": {"dub": "https://doodstream.com/e/5pg16ofmdr4u", "hard": "https://myvidplay.com/e/8h7o5ggwo3jd"}, "remastered": {}};
+    EP_DB[54] = {"original": {"dub": "https://doodstream.com/e/y8nyi8wvwru8", "hard": "https://myvidplay.com/e/fu3397lc0ti6"}, "remastered": {}};
+    EP_DB[55] = {"original": {"dub": "https://doodstream.com/e/12o8qy3vxfd8", "hard": "https://myvidplay.com/e/uaow57atzsxf"}, "remastered": {}};
+    EP_DB[56] = {"original": {"dub": "https://doodstream.com/e/9k3bq6uje89o", "hard": "https://myvidplay.com/e/p1ltvjx7cour"}, "remastered": {}};
+    EP_DB[57] = {"original": {"dub": "https://doodstream.com/e/vn75pcockntu", "hard": "https://myvidplay.com/e/ltf26tfzllx5"}, "remastered": {}};
+    EP_DB[58] = {"original": {"dub": "https://doodstream.com/e/nhc3d206bkaj", "hard": "https://myvidplay.com/e/92k9k41x2kpa"}, "remastered": {}};
+    EP_DB[59] = {"original": {"dub": "https://doodstream.com/e/fudkv070ffgi", "hard": "https://myvidplay.com/e/f8zh2scqit4w"}, "remastered": {}};
+    EP_DB[60] = {"original": {"dub": "https://doodstream.com/e/hhftv0j9351n", "hard": "https://myvidplay.com/e/alvoe6b41rzb"}, "remastered": {}};
+    EP_DB[61] = {"original": {"dub": "https://doodstream.com/e/11todrujc0xo", "hard": "https://myvidplay.com/e/piezez5pqifz"}, "remastered": {}};
+    EP_DB[62] = {"original": {"dub": "https://doodstream.com/e/md0e5rj4ijjv", "hard": "https://myvidplay.com/e/m4es3qfirkso"}, "remastered": {}};
+    EP_DB[63] = {"original": {"dub": "https://doodstream.com/e/g1nw2r0w6qhz", "hard": "https://myvidplay.com/e/83h80z5zbfc8"}, "remastered": {}};
+    EP_DB[64] = {"original": {"dub": "https://doodstream.com/e/ln0qs6lufcjy", "hard": "https://myvidplay.com/e/rfvwerv6ffap"}, "remastered": {}};
+    EP_DB[65] = {"original": {"dub": "https://doodstream.com/e/wgnv1rf5j0ak", "hard": "https://myvidplay.com/e/rla4gs4cb4v6"}, "remastered": {}};
+    EP_DB[66] = {"original": {"dub": "https://doodstream.com/e/oaf90wy9zm3i", "hard": "https://myvidplay.com/e/gqqued9ixtnf"}, "remastered": {}};
+    EP_DB[67] = {"original": {"dub": "https://doodstream.com/e/d8exv9m017lw", "hard": "https://myvidplay.com/e/v9fm9bbqaih1"}, "remastered": {}};
+    EP_DB[68] = {"original": {"dub": "https://doodstream.com/e/pgg9t97b56wr", "soft": "https://doodstream.com/e/pgg9t97b56wr", "hard": "https://myvidplay.com/e/wwjp1x1l3eyx"}, "remastered": {}};
+    EP_DB[69] = {"original": {"dub": "https://doodstream.com/e/zd2xjniqbgka", "hard": "https://myvidplay.com/e/ifsmf0bllr0p"}, "remastered": {}};
+    EP_DB[70] = {"original": {"dub": "https://doodstream.com/e/vqajg9cwkugb", "hard": "https://myvidplay.com/e/o1modzcdzyzk"}, "remastered": {}};
+    EP_DB[71] = {"original": {"dub": "https://doodstream.com/e/9vm4hkdpin37", "hard": "https://myvidplay.com/e/1qpv03czh3om"}, "remastered": {}};
+    EP_DB[72] = {"original": {"dub": "https://doodstream.com/e/thxzcfwqh0pa", "hard": "https://myvidplay.com/e/66lbizmkdt8o"}, "remastered": {}};
+    EP_DB[73] = {"original": {"dub": "https://doodstream.com/e/wc9ftogphjkn", "hard": "https://myvidplay.com/e/wdyuntmwj1bt"}, "remastered": {}};
+    EP_DB[74] = {"original": {"dub": "https://doodstream.com/e/4n1ebjfkeb97", "hard": "https://myvidplay.com/e/ekmz7b748obu"}, "remastered": {}};
+    EP_DB[75] = {"original": {"dub": "https://doodstream.com/e/gijycemvuapf", "hard": "https://myvidplay.com/e/7iqty2244trm"}, "remastered": {}};
+    EP_DB[76] = {"original": {"dub": "https://doodstream.com/e/n424uiljvc1s", "hard": "https://myvidplay.com/e/790axcjvgnie"}, "remastered": {}};
+    EP_DB[77] = {"original": {"dub": "https://doodstream.com/e/wncvqzpwtfw2", "hard": "https://myvidplay.com/e/n531bimt38ws"}, "remastered": {}};
+    EP_DB[78] = {"original": {"dub": "https://doodstream.com/e/6pft27zlqk6b", "hard": "https://myvidplay.com/e/1om996v0rj8y"}, "remastered": {}};
+    EP_DB[79] = {"original": {"dub": "https://doodstream.com/e/xx4oc4g70stk", "hard": "https://myvidplay.com/e/g3gp3q9shd0w"}, "remastered": {}};
+    EP_DB[80] = {"original": {"dub": "https://doodstream.com/e/jxb5iveg595q", "hard": "https://myvidplay.com/e/lpc2eh0p8x7w"}, "remastered": {}};
+    EP_DB[81] = {"original": {"dub": "https://doodstream.com/e/bv768vybjozh", "hard": "https://myvidplay.com/e/ok93915k86u8"}, "remastered": {}};
+    EP_DB[82] = {"original": {"dub": "https://doodstream.com/e/deo63f4v2hvf", "hard": "https://myvidplay.com/e/kwmbln02dspg"}, "remastered": {}};
+    EP_DB[83] = {"original": {"dub": "https://doodstream.com/e/68wj9xnp8jn9", "hard": "https://myvidplay.com/e/8ui6wiqpb550"}, "remastered": {}};
+    EP_DB[84] = {"original": {"dub": "https://doodstream.com/e/yyhrqov2o7o8", "hard": "https://myvidplay.com/e/mucmofm39mcl"}, "remastered": {}};
+    EP_DB[85] = {"original": {"dub": "https://doodstream.com/e/l38c6l2r8mx8", "hard": "https://myvidplay.com/e/x4ceronokf55"}, "remastered": {}};
+    EP_DB[86] = {"original": {"dub": "https://doodstream.com/e/vu4giugix3k9", "hard": "https://myvidplay.com/e/yrlwozkx38a6"}, "remastered": {}};
+    EP_DB[87] = {"original": {"dub": "https://doodstream.com/e/kz3bct6mocdx", "soft": "https://doodstream.com/e/kz3bct6mocdx", "hard": "https://myvidplay.com/e/6fh9xjnlzn2z"}, "remastered": {}};
+    EP_DB[88] = {"original": {"dub": "https://doodstream.com/e/zsk076lv5cgt", "soft": "https://doodstream.com/e/zsk076lv5cgt", "hard": "https://myvidplay.com/e/qtwa5yjhsghz"}, "remastered": {}};
     EP_DB[89] = {"original": {"dub": "https://doodstream.com/e/fugcunfvbkym"}, "remastered": {}};
-    EP_DB[90] = {"original": {"dub": "https://doodstream.com/e/em29mu7cg01v"}, "remastered": {}};
-    EP_DB[91] = {"original": {"dub": "https://doodstream.com/e/dpdpby25e6wa"}, "remastered": {}};
-    EP_DB[92] = {"original": {"dub": "https://doodstream.com/e/gweowe44fbkd"}, "remastered": {}};
-    EP_DB[93] = {"original": {"dub": "https://doodstream.com/e/yqqrxdwmb078"}, "remastered": {}};
-    EP_DB[94] = {"original": {"dub": "https://doodstream.com/e/btcmi6x7d0ur"}, "remastered": {}};
+    EP_DB[90] = {"original": {"dub": "https://doodstream.com/e/em29mu7cg01v", "hard": "https://myvidplay.com/e/nqt65a52v546"}, "remastered": {}};
+    EP_DB[91] = {"original": {"dub": "https://doodstream.com/e/dpdpby25e6wa", "hard": "https://myvidplay.com/e/ezp1n63rm41d"}, "remastered": {}};
+    EP_DB[92] = {"original": {"dub": "https://doodstream.com/e/gweowe44fbkd", "hard": "https://myvidplay.com/e/6fs74vgt2q79"}, "remastered": {}};
+    EP_DB[93] = {"original": {"dub": "https://doodstream.com/e/yqqrxdwmb078", "hard": "https://myvidplay.com/e/cz9b1hbvuyvq"}, "remastered": {}};
+    EP_DB[94] = {"original": {"dub": "https://doodstream.com/e/btcmi6x7d0ur", "hard": "https://myvidplay.com/e/rbgjwsl03c07"}, "remastered": {}};
     EP_DB[95] = {"original": {"dub": "https://doodstream.com/e/f1exv41br9mi"}, "remastered": {}};
-    EP_DB[96] = {"original": {"dub": "https://doodstream.com/e/iuqmk51t5e3p"}, "remastered": {}};
-    EP_DB[97] = {"original": {"dub": "https://doodstream.com/e/xv2co3de819j"}, "remastered": {}};
-    EP_DB[98] = {"original": {"dub": "https://doodstream.com/e/xq008l5kxga8", "hard": "https://doodstream.com/e/xq008l5kxga8"}, "remastered": {}};
-    EP_DB[99] = {"original": {"dub": "https://doodstream.com/e/8jh58m2tnucu"}, "remastered": {}};
+    EP_DB[96] = {"original": {"dub": "https://doodstream.com/e/iuqmk51t5e3p", "hard": "https://myvidplay.com/e/9alhtjrm0b7x"}, "remastered": {}};
+    EP_DB[97] = {"original": {"dub": "https://doodstream.com/e/xv2co3de819j", "hard": "https://myvidplay.com/e/v4sv8ucgxy4j"}, "remastered": {}};
+    EP_DB[98] = {"original": {"dub": "https://doodstream.com/e/xq008l5kxga8", "hard": "https://myvidplay.com/e/l42zrq807rjh"}, "remastered": {}};
+    EP_DB[99] = {"original": {"dub": "https://doodstream.com/e/8jh58m2tnucu", "hard": "https://myvidplay.com/e/v4o36aqanio0"}, "remastered": {}};
     EP_DB[100] = {"original": {"dub": "https://doodstream.com/e/6gt1l64cll99"}, "remastered": {}};
     EP_DB[101] = {"original": {"dub": "https://doodstream.com/e/fgexqbctz5fm"}, "remastered": {}};
-    EP_DB[102] = {"original": {"dub": "https://doodstream.com/e/0icc5s26c1j2"}, "remastered": {}};
-    EP_DB[103] = {"original": {"dub": "https://doodstream.com/e/zq2sgy9gbbp3"}, "remastered": {}};
-    EP_DB[104] = {"original": {"dub": "https://doodstream.com/e/drrgrdu2qbko"}, "remastered": {}};
-    EP_DB[105] = {"original": {"dub": "https://doodstream.com/e/sfstqgvptlh9"}, "remastered": {}};
-    EP_DB[106] = {"original": {"dub": "https://doodstream.com/e/qq1uxzoe8bor"}, "remastered": {}};
-    EP_DB[107] = {"original": {"dub": "https://doodstream.com/e/0qq5068ntdhy"}, "remastered": {}};
+    EP_DB[102] = {"original": {"dub": "https://doodstream.com/e/0icc5s26c1j2", "hard": "https://myvidplay.com/e/r9nagmzg4bw7"}, "remastered": {}};
+    EP_DB[103] = {"original": {"dub": "https://doodstream.com/e/zq2sgy9gbbp3", "hard": "https://myvidplay.com/e/7eh94wpg2lbk"}, "remastered": {}};
+    EP_DB[104] = {"original": {"dub": "https://doodstream.com/e/drrgrdu2qbko", "hard": "https://myvidplay.com/e/tr9w1zebjddo"}, "remastered": {}};
+    EP_DB[105] = {"original": {"dub": "https://doodstream.com/e/sfstqgvptlh9", "hard": "https://myvidplay.com/e/b7g8lv7ylai5"}, "remastered": {}};
+    EP_DB[106] = {"original": {"dub": "https://doodstream.com/e/qq1uxzoe8bor", "hard": "https://myvidplay.com/e/fbrzun774yn8"}, "remastered": {}};
+    EP_DB[107] = {"original": {"dub": "https://doodstream.com/e/0qq5068ntdhy", "hard": "https://myvidplay.com/e/o8vp7pdu876f"}, "remastered": {}};
     EP_DB[108] = {"original": {"dub": "https://doodstream.com/e/8hpc22022ag0"}, "remastered": {}};
     EP_DB[109] = {"original": {"dub": "https://doodstream.com/e/tkyb9ns69pjr"}, "remastered": {}};
     EP_DB[110] = {"original": {"dub": "https://doodstream.com/e/fque7x8tjy35"}, "remastered": {}};
     EP_DB[111] = {"original": {"dub": "https://doodstream.com/e/836lq8lik2lo"}, "remastered": {}};
     EP_DB[112] = {"original": {"dub": "https://doodstream.com/e/ec9mqt2w2zin"}, "remastered": {}};
-    EP_DB[113] = {"original": {"dub": "https://doodstream.com/e/8ewfq5dgciz0"}, "remastered": {}};
-    EP_DB[114] = {"original": {"dub": "https://doodstream.com/e/ammclg8ip42j"}, "remastered": {}};
-    EP_DB[115] = {"original": {"dub": "https://doodstream.com/e/v14e7nq570d0"}, "remastered": {}};
+    EP_DB[113] = {"original": {"dub": "https://doodstream.com/e/8ewfq5dgciz0", "hard": "https://myvidplay.com/e/4od8h1cxzm0h"}, "remastered": {}};
+    EP_DB[114] = {"original": {"dub": "https://doodstream.com/e/ammclg8ip42j", "hard": "https://myvidplay.com/e/dudiw8xmgqrv"}, "remastered": {}};
+    EP_DB[115] = {"original": {"dub": "https://doodstream.com/e/v14e7nq570d0", "hard": "https://myvidplay.com/e/ud7knuahehw8"}, "remastered": {}};
     EP_DB[116] = {"original": {"dub": "https://doodstream.com/e/ssyezefqjqmw"}, "remastered": {}};
     EP_DB[117] = {"original": {"dub": "https://doodstream.com/e/ikyjg1020l7n"}, "remastered": {}};
     EP_DB[118] = {"original": {"dub": "https://doodstream.com/e/0o53f4baeato"}, "remastered": {}};
@@ -772,7 +788,10 @@
     EP_DB[127] = {"original": {"dub": "https://doodstream.com/e/r7xvp46flq9a"}, "remastered": {}};
     EP_DB[128] = {"original": {"dub": "https://doodstream.com/e/9kktfsik2qga"}, "remastered": {}};
     EP_DB[129] = {"original": {"dub": "https://doodstream.com/e/zjmsom8pe2rj"}, "remastered": {}};
+    EP_DB[1192] = {"original": {"hard": "https://myvidplay.com/e/eyiz2kswm53w"}, "remastered": {}};
     EP_DB[130] = {"original": {"dub": "https://doodstream.com/e/1859u6ycia1v"}, "remastered": {}};
+
+    EP_MAX = Math.max(EP_MAX, ...Object.keys(EP_DB).map(n => parseInt(n,10)).filter(n => Number.isFinite(n)));
 
 
     /* ============================
@@ -788,22 +807,7 @@
       // ...
       // 130: ""
     };
-    const DUB_LINKS_2_30 = [
-      "https://myvidplay.com/e/xkmgptr60uqp","https://myvidplay.com/e/7wb05fofjfp2","https://myvidplay.com/e/9cuzcutha6og","https://myvidplay.com/e/qdlzdfs596nm",
-      "https://myvidplay.com/e/awkkoi8dwurh","https://myvidplay.com/e/5i4xra06zarp","https://myvidplay.com/e/tif2rks1k3sz","https://myvidplay.com/e/9mcwrngweurb",
-      "https://myvidplay.com/e/m1xw1n1a9o39","https://myvidplay.com/e/41dmi9oe3oyd","https://myvidplay.com/e/zmyh79uyl6t4","https://myvidplay.com/e/xmgevh99tzc5",
-      "https://myvidplay.com/e/gj1nbm7344hp","https://myvidplay.com/e/5wiaaoprt1ra","https://myvidplay.com/e/acrctmao45mz","https://myvidplay.com/e/jhhyodv5ibb7",
-      "https://myvidplay.com/e/u2zpjd2v2pgc","https://myvidplay.com/e/g8sskdujcn3j","https://myvidplay.com/e/dvuthfwby7wv","https://myvidplay.com/e/ffjm59ghaw98",
-      "https://myvidplay.com/e/5hnjn3cdca4n","https://myvidplay.com/e/4uv3s8j0hiek","https://myvidplay.com/e/ixifhpatfhkf","https://myvidplay.com/e/tjdg7e10x987",
-      "https://myvidplay.com/e/o0qbk21x4to1","https://myvidplay.com/e/k3iaeojo4p9d","https://myvidplay.com/e/oz3imdo3pyvk","https://myvidplay.com/e/7lkaeysbtff2",
-      "https://myvidplay.com/e/cxd0sie9yxhp"
-    ];
-    EP_DB[1] = { original: { dub: "https://myvidplay.com/e/5adljjnnxwyq" } };
-    DUB_LINKS_2_30.forEach((url, i) => {
-      const ep = i + 2;
-      if (!EP_DB[ep]) EP_DB[ep] = { original: {} };
-      EP_DB[ep].original.dub = url;
-    });
+    // Removed legacy MyVidPlay fallback override to preserve DoodStream links from EP_DB sync.
 
     // Episode titles + movie posters are fetched from Wikipedia REST endpoints and cached locally.
     const cache = {
@@ -892,7 +896,8 @@
       theater: false,
       theaterGlowColor: localStorage.getItem('theaterGlowColor') || '#ff00ff',
       theaterGlowStrength: parseInt(localStorage.getItem('theaterGlowStrength') || '65', 10),
-      epRangeStart: 1   // 1, 101, 201, ... for 1–100 grid
+      epRangeStart: 1,  // home range buttons
+      watchRangeStart: 1 // watch sidebar range (1, 101, 201, ...)
     };
 
     /* =========================
@@ -956,6 +961,20 @@
       state.epSelectorMode = v;
       localStorage.setItem('epSelMode', v);
       toast(v === 'grid100' ? 'Episode selector: grid' : 'Episode selector: list');
+      if(state.watchType === 'ep') renderEpisodeList();
+    }
+
+    function updateEpisodeSidebarHeader(){
+      const t = document.getElementById('epSidebarTitle');
+      if(t) t.textContent = `EPISODES 1–${EP_MAX}`;
+    }
+
+    function setEpisodeRange(start){
+      const n = Number(start);
+      if(!Number.isFinite(n)) return;
+      state.watchRangeStart = Math.max(1, Math.floor((n - 1) / 100) * 100 + 1);
+      const sel = document.getElementById('epRangeSel');
+      if(sel) sel.value = String(state.watchRangeStart);
       if(state.watchType === 'ep') renderEpisodeList();
     }
 
@@ -1305,7 +1324,7 @@
       const grid = document.getElementById('homeGrid');
       grid.innerHTML = '';
 
-      // Section: TV Episodes — 1–100 area grid, 1–1191 total
+      // Section: TV Episodes — 1–100 area grid, total driven by EP_MAX
       const epWrap = document.createElement('div');
       epWrap.style.cssText = 'grid-column:1/-1;margin:20px 0 10px;';
       const epHeader = document.createElement('div');
@@ -2256,6 +2275,10 @@
       }
       jump.value = String(ep);
 
+      state.watchRangeStart = Math.floor((ep - 1) / 100) * 100 + 1;
+      const rangeSel = document.getElementById('epRangeSel');
+      if(rangeSel) rangeSel.value = String(state.watchRangeStart);
+
       renderEpisodeList();
       loadEpisode(ep);
     }
@@ -2265,14 +2288,32 @@
       const list = document.getElementById('epList');
       list.innerHTML = '';
 
+      updateEpisodeSidebarHeader();
+
+      const rangeSel = document.getElementById('epRangeSel');
+      if(rangeSel){
+        const prev = String(state.watchRangeStart || 1);
+        rangeSel.innerHTML = '';
+        for(let start=1; start<=EP_MAX; start+=100){
+          const end = Math.min(start + 99, EP_MAX);
+          const opt = document.createElement('option');
+          opt.value = String(start);
+          opt.textContent = `${start}–${end}`;
+          rangeSel.appendChild(opt);
+        }
+        if([...rangeSel.options].some(o=>o.value===prev)) rangeSel.value = prev;
+        else rangeSel.value = '1';
+      }
+
       const useGrid = (state.epSelectorMode === 'grid100' && !filter);
+      const lo = Math.max(1, state.watchRangeStart || 1);
+      const hi = Math.min(lo + 99, EP_MAX);
 
       if(useGrid){
         const grid = document.createElement('div');
         grid.className = 'ep-mini-grid';
 
-        const hi = Math.min(100, EP_MAX);
-        for(let i=1; i<=hi; i++){
+        for(let i=lo; i<=hi; i++){
           const title = EP_TITLES_DCW[i] || cache.epTitles[i] || '';
           const btn = document.createElement('button');
           btn.className = 'ep-mini-btn' + (state.ep === i ? ' active' : '');
@@ -2287,7 +2328,11 @@
           const title = EP_TITLES_DCW[i] || cache.epTitles[i] || '';
           const label = `episode ${i} ep ${i} ${title}`.toLowerCase();
 
-          if(filter && !label.includes(filter)) continue;
+          if(filter){
+            if(!label.includes(filter)) continue;
+          }else if(i < lo || i > hi){
+            continue;
+          }
 
           const row = document.createElement('div');
           row.className = `ep-item ${state.ep === i ? 'active' : ''}`;
@@ -2307,7 +2352,6 @@
         }
       }
 
-      // Keep jump in sync with formatted titles (when titles load)
       const jump = document.getElementById('epJump');
       if(jump && jump.options.length){
         for(let i=0; i<jump.options.length; i++){
@@ -2356,22 +2400,29 @@
       }
       if(verSel) verSel.classList.toggle('hidden', ep > 723);
 
-      // Build source buttons (labels only; actual availability is based on your saved links)
+      const entry = EP_DB[ep] || {};
+      const bucket = entry[state.mode] || {};
+
       let sources = [];
       if(state.mode === 'original'){
-        if(ep <= 130) sources.push({ l:'Original Dub', t:'dub' });
-        sources.push({ l:'Original Hard Sub', t:'hard' });
-        if(ep > 723) sources.push({ l:'Original Soft Sub', t:'soft' });
+        sources = [
+          { l:'Original Hard Sub', t:'hard', disabled: !bucket.hard },
+          { l:'Original Soft Sub', t:'soft', disabled: !bucket.soft },
+          { l:'Original Dub', t:'dub', disabled: !(USER_ORIGINAL_DUB_EP[ep] || bucket.dub) }
+        ];
       }else{
         sources = [
-          { l:'Remastered Hard Sub', t:'hard' },
-          { l:'Remastered Soft Sub', t:'soft' },
-          { l:'Remastered Dub', t:'dub' }
+          { l:'Remastered Hard Sub', t:'hard', disabled: !bucket.hard },
+          { l:'Remastered Soft Sub', t:'soft', disabled: !bucket.soft },
+          { l:'Remastered Dub', t:'dub', disabled: !bucket.dub }
         ];
       }
 
-      const allowed = new Set(sources.map(s => s.t));
-      if(!allowed.has(state.type)) state.type = sources[0].t;
+      const stillValid = sources.find(s => s.t === state.type && !s.disabled);
+      if(!stillValid){
+        const firstAvail = sources.find(s => !s.disabled);
+        state.type = firstAvail ? firstAvail.t : sources[0].t;
+      }
 
       renderSources(sources);
 
@@ -2380,8 +2431,6 @@
         return;
       }
 
-      const entry = EP_DB[ep] || {};
-      const bucket = entry[state.mode] || {};
       let url = "";
 
       if(state.type === 'dub'){

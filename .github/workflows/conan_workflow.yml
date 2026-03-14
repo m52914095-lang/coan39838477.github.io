@@ -5,20 +5,35 @@ on:
     # Runs at 7:30 AM UTC every Saturday
     - cron: '30 7 * * 6'
   workflow_dispatch:
-    # Allows you to manually trigger the workflow from the Actions tab with inputs
     inputs:
       episode_override:
-        description: 'Episode Number to Download (Optional)'
+        description: 'Episode number(s): "1194" or batch "1193-1194" or "1193,1194"'
+        required: false
+        default: ''
+      batch_count:
+        description: 'When no override is set, process this many latest episodes'
+        required: false
+        default: '1'
+      main_source:
+        description: 'Main Nyaa source (user/url/tag), e.g. Erai-raws'
+        required: false
+        default: ''
+      additional_sources:
+        description: 'Extra fallback sources, comma-separated'
         required: false
         default: ''
       nyaa_uploader_url:
-        description: 'Alternative Nyaa Uploader URL (e.g., https://nyaa.si/user/SubsPlease)'
+        description: 'Alternative Nyaa uploader URL (legacy fallback)'
         required: false
         default: ''
       custom_search_query:
-        description: 'Custom Search Query (e.g., [Erai-raws] Detective Conan - 1193)'
+        description: 'Custom search query override'
         required: false
         default: ''
+      sync_dood_library:
+        description: 'Also sync episode/movie links from full Dood library (1/0)'
+        required: false
+        default: '1'
 
 jobs:
   build:
@@ -27,32 +42,38 @@ jobs:
       contents: write
 
     steps:
-    - name: Checkout repository
-      uses: actions/checkout@v3
+      - name: Checkout repository
+        uses: actions/checkout@v4
 
-    - name: Set up Python
-      uses: actions/setup-python@v4
-      with:
-        python-version: '3.11'
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
 
-    - name: Install dependencies
-      run: |
-        sudo apt-get update
-        sudo apt-get install -y aria2 ffmpeg
-        pip install requests beautifulsoup4
+      - name: Install dependencies
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y aria2 ffmpeg
+          python -m pip install --upgrade pip
+          pip install requests beautifulsoup4
 
-    - name: Run Downloader
-      env:
-        DOODSTREAM_API_KEY: ${{ secrets.DOODSTREAM_API_KEY }}
-        EPISODE_OVERRIDE: ${{ github.event.inputs.episode_override }}
-        NYAA_UPLOADER_URL: ${{ github.event.inputs.nyaa_uploader_url }}
-        CUSTOM_SEARCH_QUERY: ${{ github.event.inputs.custom_search_query }}
-      run: python conan_automation_github.py
+      - name: Run downloader + sync
+        env:
+          DOODSTREAM_API_KEY: ${{ secrets.DOODSTREAM_API_KEY }}
+          # Supports both MAIN_SOURCE and Main_Source secret naming styles.
+          MAIN_SOURCE: ${{ github.event.inputs.main_source || secrets.MAIN_SOURCE || secrets.Main_Source }}
+          ADDITIONAL_SOURCES: ${{ github.event.inputs.additional_sources || secrets.ADDITIONAL_SOURCES }}
+          EPISODE_OVERRIDE: ${{ github.event.inputs.episode_override }}
+          BATCH_COUNT: ${{ github.event.inputs.batch_count }}
+          NYAA_UPLOADER_URL: ${{ github.event.inputs.nyaa_uploader_url }}
+          CUSTOM_SEARCH_QUERY: ${{ github.event.inputs.custom_search_query }}
+          SYNC_DOOD_LIBRARY: ${{ github.event.inputs.sync_dood_library }}
+        run: python conan_automation_github.py
 
-    - name: Commit and Push HTML Changes
-      run: |
-        git config --global user.name "GitHub Action"
-        git config --global user.email "action@github.com"
-        git add index.html
-        git commit -m "Auto-update website with new episode links" || echo "No changes to commit"
-        git push
+      - name: Commit and push changed files
+        run: |
+          git config --global user.name "GitHub Action"
+          git config --global user.email "action@github.com"
+          git add index.html
+          git commit -m "Auto-update website with latest episode and Dood links" || echo "No changes to commit"
+          git push
